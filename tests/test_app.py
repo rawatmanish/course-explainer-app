@@ -17,6 +17,13 @@ class AppTestCase(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'Welcome to the Course Explainer', response.data)
 
+    def test_index_lists_course_titles_with_links(self):
+        html = self.app.get('/').data
+        self.assertNotIn(b'>Course 1<', html)
+        self.assertIn(b'<a href="/course/1">Introduction to Python</a>', html)
+        self.assertIn(b'<a href="/course/4">Go Programming Fundamentals</a>', html)
+        self.assertEqual(self.app.get('/course/4').status_code, 200)
+
     def test_course(self):
         response = self.app.get('/course/1')
         self.assertEqual(response.status_code, 200)
