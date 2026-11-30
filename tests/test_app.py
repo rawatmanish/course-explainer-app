@@ -22,5 +22,11 @@ class AppTestCase(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'Course Details', response.data)
 
+    def test_no_stray_placeholder_or_css_text(self):
+        for url in ('/', '/course/1'):
+            html = self.app.get(url).data
+            self.assertNotIn(b'...existing code...', html)
+            self.assertNotIn(b'/* reset basics */', html)
+
 if __name__ == '__main__':
     unittest.main()
