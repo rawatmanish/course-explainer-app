@@ -21,7 +21,7 @@ Small Flask app; everything lives in `src/` and is imported as top-level modules
 
 - `src/app.py` creates the `Flask` app and registers routes with `app.add_url_rule(...)` rather than decorators. The view functions live in `src/views.py`. Endpoint names (`index`, `course`) are what templates use in `url_for(...)`.
 - Because `app.py` does `from views import ...`, the app only imports when `src/` is on `sys.path`. Run it as `python src/app.py`. `tests/test_app.py` inserts `src/` into `sys.path` before `from app import app` and uses `app.test_client()`.
-- `src/models.py` defines a plain `Course` class and an in-memory `courses` list. There is no database. Nothing imports `models.py` yet.
+- `src/models.py` defines a plain `Course` class and an in-memory `courses` list. There is no database. `views.course` looks up a course by its 1-based ID (`courses[course_id - 1]`) and returns 404 for unknown IDs.
 - Templates in `src/templates/`: `layout.html` is meant to be the base template (`{% block content %}`), `course.html` extends it, and `index.html` uses `{% include %}` instead.
 
 ## Current state / known issues
